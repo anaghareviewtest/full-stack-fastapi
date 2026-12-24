@@ -16,7 +16,8 @@ class UserBase(SQLModel):
     is_superuser: bool = False
     full_name: str | None = Field(default=None, max_length=255)
 
-
+class UserCreate(UserBase):
+    password: str = Field(min_length=8, max_length=128) 
 # Properties to receive via API on creation
 class UserCreate(UserBase):
     password: str = Field(min_length=8, max_length=128)
