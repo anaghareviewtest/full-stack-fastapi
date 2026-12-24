@@ -13,7 +13,13 @@ FRONTEND_DIR = Path(__file__).parent / "frontend"
 
 def custom_generate_unique_id(route: APIRoute) -> str:
     return f"{route.tags[0]}-{route.name}"
-
+def extract_text(msg_content):
+    """Extract text from the message content."""
+    if isinstance(msg_content, list):
+        return " ".join(
+            part.get("text", "") for part in msg_content if isinstance(part, dict)
+        )
+    return str(msg_content) 
 
 if settings.SENTRY_DSN and settings.FASTAPI_ENV != "development":
     sentry_sdk.init(dsn=str(settings.SENTRY_DSN), enable_tracing=True)
